@@ -1,0 +1,7 @@
+/public/
+/server/SFS2X/
+/server/*.log
+/server/__pycache__/
+.env
+.env.*
+!.env.example

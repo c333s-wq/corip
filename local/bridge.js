@@ -11,6 +11,7 @@ let started=false
 const host=arena(rooms=>{games=rooms;announce()})
 const ws=window.WebSocket
 let loginAccepted=false
+let authenticatedUsername=''
 let activeSocket
 // A local display name never grants account privileges or modifies the remote profile.
 const aliasKey='combat-v14-alias'
@@ -45,9 +46,10 @@ class UnitySocket{
     if(+packet.a===6)this.inGame=true
     if(+packet.a===13&&packet.p.c==='GetSecureLoginInfo'){
       const {username}=packet.p.p
-      const profile=loginAccepted&&typeof username==='string'&&username.length&&
-        username.toLowerCase()===this.account?.toLowerCase()?
-        {result:'Login Done',Username:username,Email:'',user_id:0,user_role:0,
+      const account=authenticatedUsername||this.account?.trim()||''
+      const profile=loginAccepted&&typeof username==='string'&&username.trim()&&
+        username.trim().toLowerCase()===account.toLowerCase()?
+        {result:'Login Done',Username:account,Email:'',user_id:0,user_role:0,
           user_unread_privmsg:0,user_avatar:'',c5Score:0,c5Gold:0,c5Clan:'',c5Premium:0}:
         {result:'login error'}
       this.deliver(encode(13,{c:packet.p.c,r:packet.p.r,p:profile},1))
@@ -55,7 +57,7 @@ class UnitySocket{
     }
     if(+packet.a===1){
       this.account=packet.p.un
-      const displayName=this.account||sessionStorage.getItem(aliasKey)||''
+      const displayName=authenticatedUsername||this.account||sessionStorage.getItem(aliasKey)||''
       data=encode(1,{un:displayName,zn:'BasicExamples',pw:'',p:{pass:''}}).buffer
     }
     if(guest){
@@ -74,14 +76,35 @@ window.WebSocket=new Proxy(ws,{construct(target,args){
   if(new URL(args[0],location.href).pathname==='/websocket')return new UnitySocket()
   return new target(...args)
 }})
+const nativeSend=XMLHttpRequest.prototype.send
+XMLHttpRequest.prototype.send=function(body){
+  if(this.loginRequest){
+    let fields
+    if(body instanceof FormData)fields=body
+    else if(body instanceof URLSearchParams)fields=body
+    else if(typeof body==='string')fields=new URLSearchParams(body)
+    else if(body instanceof ArrayBuffer)fields=new URLSearchParams(new TextDecoder().decode(body))
+    else if(ArrayBuffer.isView(body))fields=new URLSearchParams(new TextDecoder().decode(body))
+    const username=fields?.get('name')
+    this.loginUsername=typeof username==='string'?username.trim():''
+  }
+  return nativeSend.call(this,body)
+}
 const openRequest=XMLHttpRequest.prototype.open
 XMLHttpRequest.prototype.open=function(method,url,...rest){
   const u=new URL(url,location.href)
-  if(u.origin==='https://nadgames.com'&&u.pathname==='/PHP/Combat5/bl_Login_new.php'){
+  this.loginRequest=u.origin==='https://nadgames.com'&&u.pathname==='/PHP/Combat5/bl_Login_new.php'
+  if(this.loginRequest){
     loginAccepted=false
+    authenticatedUsername=''
+    this.loginUsername=''
     this.addEventListener('load',()=>{
       const result=this.response instanceof ArrayBuffer?new TextDecoder().decode(this.response):this.response
-      loginAccepted=this.status===200&&typeof result==='string'&&result.trim()==='success'
+      loginAccepted=this.status===200&&typeof result==='string'&&/^Login Done(?:\||$)/.test(result.trim())
+      if(loginAccepted){
+        authenticatedUsername=this.loginUsername||activeSocket?.account?.trim()||''
+        if(activeSocket&&authenticatedUsername)activeSocket.account=authenticatedUsername
+      }
     },{once:true})
   }
   if(u.hostname==='nadgames.com'){
