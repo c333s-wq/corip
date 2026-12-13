@@ -1,7 +1,7 @@
 services:
   - type: web
     name: combat-online-deaddev
-    runtime: static
+    runtime: node
     buildCommand: |
       set -eu
       mkdir -p public
@@ -11,14 +11,5 @@ services:
       printf '%s' 'Europe Server|localhost|32|0|DE|Europe Server|localhost/' > public/servers
       printf 'es' > public/country
       touch public/noop
-    staticPublishPath: ./public
-    headers:
-      - path: /cache.js
-        name: Cache-Control
-        value: no-cache
-      - path: /CombatOnline_v14.wasm.code.unityweb
-        name: Content-Type
-        value: application/wasm
-      - path: /*
-        name: Referrer-Policy
-        value: no-referrer
+    startCommand: node server/render-server.cjs
+    healthCheckPath: /healthz

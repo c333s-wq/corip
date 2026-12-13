@@ -12,9 +12,28 @@ const host=arena(rooms=>{games=rooms;announce()})
 const ws=window.WebSocket
 let loginAccepted=false
 let authenticatedUsername=''
+let authenticatedProfilePromise=Promise.resolve(null)
 let activeSocket
 // A local display name never grants account privileges or modifies the remote profile.
 const aliasKey='combat-v14-alias'
+async function loadOfficialProfile(credentials){
+  const response=await fetch('/api/account-profile',{
+    method:'POST',
+    headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams(credentials).toString(),
+    cache:'no-store'
+  })
+  if(!response.ok)throw Error('HTTP '+response.status)
+  const profile=await response.json()
+  if(typeof profile.username!=='string'||
+     profile.username.toLowerCase()!==credentials.name.toLowerCase()||
+     !Number.isSafeInteger(profile.userId)||
+     typeof profile.role!=='string'||
+     !/^\/api\/avatar\/[A-Za-z0-9_-]{1,64}\.jpg$/.test(profile.avatarUrl)){
+    throw Error('Perfil público no válido')
+  }
+  return profile
+}
 window.addEventListener('keydown',event=>{
   if(event.key!=='F2'||event.repeat||activeSocket?.inGame)return
   event.preventDefault()
@@ -47,12 +66,11 @@ class UnitySocket{
     if(+packet.a===13&&packet.p.c==='GetSecureLoginInfo'){
       const {username}=packet.p.p
       const account=authenticatedUsername||this.account?.trim()||''
-      const profile=loginAccepted&&typeof username==='string'&&username.trim()&&
-        username.trim().toLowerCase()===account.toLowerCase()?
-        {result:'Login Done',Username:account,Email:'',user_id:0,user_role:0,
-          user_unread_privmsg:0,user_avatar:'',c5Score:0,c5Gold:0,c5Clan:'',c5Premium:0}:
-        {result:'login error'}
-      this.deliver(encode(13,{c:packet.p.c,r:packet.p.r,p:profile},1))
+      const accepted=loginAccepted&&typeof username==='string'&&username.trim()&&
+        username.trim().toLowerCase()===account.toLowerCase()
+      void this.sendSecureLoginInfo(packet,account,accepted).catch(error=>{
+        console.error('No se pudo responder a GetSecureLoginInfo',error)
+      })
       return
     }
     if(+packet.a===1){
@@ -63,6 +81,25 @@ class UnitySocket{
     if(guest){
       client.sendFrame(data)
     }else this.client.receive(data)
+  }
+  async sendSecureLoginInfo(packet,account,accepted){
+    let avatar=''
+    let officialProfile=null
+    if(accepted){
+      officialProfile=await authenticatedProfilePromise
+      if(!officialProfile){
+        statusNode.textContent='No se pudo obtener el perfil de la cuenta.'
+      }else if(officialProfile.avatarUrl){
+        avatar=new URL(officialProfile.avatarUrl,location.origin).href
+      }
+    }
+    const profile=accepted&&officialProfile?
+      {result:'Login Done',Username:officialProfile.username,Email:'',
+        user_id:officialProfile.userId,user_role:officialProfile.role,
+        user_unread_privmsg:0,user_avatar:avatar,c5Score:officialProfile.xp,
+        c5Gold:0,c5Clan:'',c5Premium:0}:
+      {result:accepted?'profile error':'login error'}
+    this.deliver(encode(13,{c:packet.p.c,r:packet.p.r,p:profile},1))
   }
   close(){
     if(this.readyState===3)return
@@ -85,8 +122,11 @@ XMLHttpRequest.prototype.send=function(body){
     else if(typeof body==='string')fields=new URLSearchParams(body)
     else if(body instanceof ArrayBuffer)fields=new URLSearchParams(new TextDecoder().decode(body))
     else if(ArrayBuffer.isView(body))fields=new URLSearchParams(new TextDecoder().decode(body))
-    const username=fields?.get('name')
-    this.loginUsername=typeof username==='string'?username.trim():''
+    const name=fields?.get('name')
+    const password=fields?.get('password')
+    const hash=fields?.get('hash')
+    this.loginFields=typeof name==='string'&&typeof password==='string'&&typeof hash==='string'?
+      {name:name.trim(),password,hash}:null
   }
   return nativeSend.call(this,body)
 }
@@ -97,15 +137,25 @@ XMLHttpRequest.prototype.open=function(method,url,...rest){
   if(this.loginRequest){
     loginAccepted=false
     authenticatedUsername=''
-    this.loginUsername=''
+    authenticatedProfilePromise=Promise.resolve(null)
+    this.loginFields=null
     this.addEventListener('load',()=>{
       const result=this.response instanceof ArrayBuffer?new TextDecoder().decode(this.response):this.response
       loginAccepted=this.status===200&&typeof result==='string'&&/^Login Done(?:\||$)/.test(result.trim())
       if(loginAccepted){
-        authenticatedUsername=this.loginUsername||activeSocket?.account?.trim()||''
+        const credentials=this.loginFields
+        this.loginFields=null
+        authenticatedUsername=credentials?.name||activeSocket?.account?.trim()||''
         if(activeSocket&&authenticatedUsername)activeSocket.account=authenticatedUsername
+        if(credentials&&authenticatedUsername){
+          authenticatedProfilePromise=loadOfficialProfile(credentials).catch(error=>{
+            console.warn('No se pudo cargar el perfil oficial',error)
+            return null
+          })
+        }
       }
     },{once:true})
+    this.addEventListener('loadend',()=>{this.loginFields=null},{once:true})
   }
   if(u.hostname==='nadgames.com'){
     if(u.pathname.endsWith('/bl_GetServerList2.php'))url='/servers'
