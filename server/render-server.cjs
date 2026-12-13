@@ -4,6 +4,8 @@ const fs = require('node:fs')
 const http = require('node:http')
 const path = require('node:path')
 
+const officialGameOrigin = 'https://nadgames.com'
+const officialGameLoginPath = '/PHP/Combat5/bl_Login_new.php'
 const officialOrigin = 'https://combatonline2.com'
 const officialLoginPath = '/content/_PHP/Login.php'
 const officialAvatarPath = '/content/images/avatars/upload/'
@@ -97,6 +99,75 @@ function createServer({publicDir = path.join(__dirname, '..', 'public'), fetchIm
       return new URL(origin).host.toLowerCase() === host.toLowerCase()
     } catch {
       return false
+    }
+  }
+
+  async function gameLogin(request, response) {
+    if (request.method !== 'POST') {
+      response.writeHead(405, {Allow: 'POST'}).end()
+      return
+    }
+    if (!sameOrigin(request)) {
+      json(response, 403, {error: 'Same-origin request required'})
+      return
+    }
+    if (rateLimited(request, 12)) {
+      json(response, 429, {error: 'Too many login attempts'}, {'Retry-After': '60'})
+      return
+    }
+    if (!/^application\/x-www-form-urlencoded(?:;|$)/i.test(request.headers['content-type'] || '')) {
+      json(response, 415, {error: 'Form-encoded request required'})
+      return
+    }
+    if (Number(request.headers['content-length']) > maxRequestBytes) {
+      json(response, 413, {error: 'Request too large'})
+      return
+    }
+
+    let fields
+    try {
+      fields = new URLSearchParams(await readRequest(request, maxRequestBytes))
+    } catch {
+      json(response, 413, {error: 'Request too large'})
+      return
+    }
+    const credentials = {
+      name: fields.get('name')?.trim() || '',
+      password: fields.get('password') || '',
+      hash: fields.get('hash') || ''
+    }
+    if (!usernamePattern.test(credentials.name) ||
+        !credentials.password || credentials.password.length > 256 ||
+        !/^[A-Za-z0-9_-]{16,128}$/.test(credentials.hash)) {
+      json(response, 400, {error: 'Invalid login fields'})
+      return
+    }
+
+    try {
+      const upstream = await fetchImpl(officialGameOrigin + officialGameLoginPath, {
+        method: 'POST',
+        headers: {
+          Accept: 'text/plain',
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: new URLSearchParams(credentials).toString(),
+        redirect: 'manual',
+        signal: AbortSignal.timeout(7000)
+      })
+      if (!upstream.ok) {
+        response.writeHead(502, {'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8'})
+          .end('Official login service unavailable')
+        return
+      }
+      const text = (await readLimited(upstream.body, maxResponseBytes)).toString('utf8')
+      response.writeHead(200, {
+        'Cache-Control': 'no-store',
+        'Content-Type': 'text/plain; charset=utf-8'
+      }).end(text)
+    } catch (error) {
+      console.warn('Official game login failed:', error.message)
+      response.writeHead(502, {'Cache-Control': 'no-store', 'Content-Type': 'text/plain; charset=utf-8'})
+        .end('Official login service unavailable')
     }
   }
 
@@ -218,6 +289,10 @@ function createServer({publicDir = path.join(__dirname, '..', 'public'), fetchIm
 
     if (url.pathname === '/healthz') {
       response.writeHead(200, {'Content-Type': 'text/plain; charset=utf-8'}).end('ok')
+      return
+    }
+    if (url.pathname === '/api/game-login') {
+      await gameLogin(request, response)
       return
     }
     if (url.pathname === '/api/account-profile') {

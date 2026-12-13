@@ -5,7 +5,7 @@ const {after, before, test} = require('node:test')
 const fs = require('node:fs')
 const os = require('node:os')
 const path = require('node:path')
-const {createServer} = require('./render-server.cjs')
+const {createServer, parseLoginResponse} = require('./render-server.cjs')
 
 const accountResponse = 'Login Done|731|Player|eqis|7WVRIuYz15bpd0g4o6|48|127|426|ES|EU|false|false|||||0|0|0|0|'
 const upstreamCalls = []
@@ -17,6 +17,9 @@ before(async () => {
     fetchImpl: async (input, options) => {
       const url = String(input)
       upstreamCalls.push({url, options})
+      if (url === 'https://nadgames.com/PHP/Combat5/bl_Login_new.php') {
+        return new Response('Login Done', {status: 200, headers: {'Content-Type': 'text/plain'}})
+      }
       if (url === 'https://combatonline2.com/content/_PHP/Login.php') {
         return new Response(accountResponse, {status: 200, headers: {'Content-Type': 'text/plain'}})
       }
@@ -33,6 +36,37 @@ before(async () => {
 after(async () => {
   server.closeAllConnections()
   await new Promise(resolve => server.close(resolve))
+})
+
+test('forwards game login only to the official authentication endpoint', async () => {
+  const form = new URLSearchParams({name: 'eqis', password: 'not-logged', hash: '0123456789abcdef0123456789abcdef'})
+  const response = await fetch(`${origin}/api/game-login`, {
+    method: 'POST',
+    headers: {
+      Origin: origin,
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: form
+  })
+  assert.equal(response.status, 200)
+  assert.equal(await response.text(), 'Login Done')
+  assert.equal(upstreamCalls.at(-1).url, 'https://nadgames.com/PHP/Combat5/bl_Login_new.php')
+  assert.equal(upstreamCalls.at(-1).options.method, 'POST')
+  assert.equal(upstreamCalls.at(-1).options.body, form.toString())
+})
+
+test('rejects invalid game login fields before forwarding credentials', async () => {
+  const calls = upstreamCalls.length
+  const response = await fetch(`${origin}/api/game-login`, {
+    method: 'POST',
+    headers: {
+      Origin: origin,
+      'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    body: new URLSearchParams({name: 'eqis', password: '', hash: '0123456789abcdef0123456789abcdef'})
+  })
+  assert.equal(response.status, 400)
+  assert.equal(upstreamCalls.length, calls)
 })
 
 test('forwards credentials only to the official login endpoint and returns profile fields', async () => {
@@ -57,9 +91,18 @@ test('forwards credentials only to the official login endpoint and returns profi
     country: 'ES',
     region: 'EU'
   })
-  assert.equal(upstreamCalls[0].url, 'https://combatonline2.com/content/_PHP/Login.php')
-  assert.equal(upstreamCalls[0].options.method, 'POST')
-  assert.equal(upstreamCalls[0].options.body, form.toString())
+  assert.equal(upstreamCalls.at(-1).url, 'https://combatonline2.com/content/_PHP/Login.php')
+  assert.equal(upstreamCalls.at(-1).options.method, 'POST')
+  assert.equal(upstreamCalls.at(-1).options.body, form.toString())
+})
+
+test('keeps an authenticated profile valid when it has no uploaded avatar', () => {
+  const profile = parseLoginResponse(
+    'Login Done|731|Player|eqis||48|127|426|ES|EU|',
+    'eqis'
+  )
+  assert.equal(profile.avatarUrl, '')
+  assert.equal(profile.username, 'eqis')
 })
 
 test('proxies only the official avatar image', async () => {

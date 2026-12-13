@@ -29,7 +29,8 @@ async function loadOfficialProfile(credentials){
      profile.username.toLowerCase()!==credentials.name.toLowerCase()||
      !Number.isSafeInteger(profile.userId)||
      typeof profile.role!=='string'||
-     !/^\/api\/avatar\/[A-Za-z0-9_-]{1,64}\.jpg$/.test(profile.avatarUrl)){
+     typeof profile.avatarUrl!=='string'||
+     (profile.avatarUrl!==''&&!/^\/api\/avatar\/[A-Za-z0-9_-]{1,64}\.jpg$/.test(profile.avatarUrl))){
     throw Error('Perfil público no válido')
   }
   return profile
@@ -88,17 +89,17 @@ class UnitySocket{
     if(accepted){
       officialProfile=await authenticatedProfilePromise
       if(!officialProfile){
-        statusNode.textContent='No se pudo obtener el perfil de la cuenta.'
+        statusNode.textContent='Cuenta validada; no se pudieron cargar los datos del perfil.'
       }else if(officialProfile.avatarUrl){
         avatar=new URL(officialProfile.avatarUrl,location.origin).href
       }
     }
-    const profile=accepted&&officialProfile?
-      {result:'Login Done',Username:officialProfile.username,Email:'',
-        user_id:officialProfile.userId,user_role:officialProfile.role,
-        user_unread_privmsg:0,user_avatar:avatar,c5Score:officialProfile.xp,
+    const profile=accepted?
+      {result:'Login Done',Username:officialProfile?.username||account,Email:'',
+        user_id:officialProfile?.userId||0,user_role:officialProfile?.role||'Player',
+        user_unread_privmsg:0,user_avatar:avatar,c5Score:officialProfile?.xp||0,
         c5Gold:0,c5Clan:'',c5Premium:0}:
-      {result:accepted?'profile error':'login error'}
+      {result:'login error'}
     this.deliver(encode(13,{c:packet.p.c,r:packet.p.r,p:profile},1))
   }
   close(){
@@ -133,7 +134,8 @@ XMLHttpRequest.prototype.send=function(body){
 const openRequest=XMLHttpRequest.prototype.open
 XMLHttpRequest.prototype.open=function(method,url,...rest){
   const u=new URL(url,location.href)
-  this.loginRequest=u.origin==='https://nadgames.com'&&u.pathname==='/PHP/Combat5/bl_Login_new.php'
+  const gameHost=u.hostname==='nadgames.com'||u.hostname==='www.nadgames.com'
+  this.loginRequest=gameHost&&u.pathname==='/PHP/Combat5/bl_Login_new.php'
   if(this.loginRequest){
     loginAccepted=false
     authenticatedUsername=''
@@ -145,19 +147,23 @@ XMLHttpRequest.prototype.open=function(method,url,...rest){
       if(loginAccepted){
         const credentials=this.loginFields
         this.loginFields=null
-        authenticatedUsername=credentials?.name||activeSocket?.account?.trim()||''
-        if(activeSocket&&authenticatedUsername)activeSocket.account=authenticatedUsername
-        if(credentials&&authenticatedUsername){
-          authenticatedProfilePromise=loadOfficialProfile(credentials).catch(error=>{
-            console.warn('No se pudo cargar el perfil oficial',error)
-            return null
-          })
+        if(!credentials){
+          loginAccepted=false
+          console.error('Login oficial aceptado, pero no se capturaron los campos del formulario.')
+          return
         }
+        authenticatedUsername=credentials.name
+        if(activeSocket)activeSocket.account=authenticatedUsername
+        authenticatedProfilePromise=loadOfficialProfile(credentials).catch(error=>{
+          console.warn('No se pudo cargar el perfil oficial',error)
+          return null
+        })
       }
     },{once:true})
     this.addEventListener('loadend',()=>{this.loginFields=null},{once:true})
   }
-  if(u.hostname==='nadgames.com'){
+  if(gameHost){
+    if(this.loginRequest)url='/api/game-login'
     if(u.pathname.endsWith('/bl_GetServerList2.php'))url='/servers'
     if(u.pathname.endsWith('/bl_UpdateServerPlayers.php')){method='GET';url='/noop'}
     if(u.pathname==='/AssetBundles/CombatOnline/assets')url='/assets'
