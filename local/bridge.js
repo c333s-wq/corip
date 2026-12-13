@@ -17,23 +17,31 @@ let activeSocket
 // A local display name never grants account privileges or modifies the remote profile.
 const aliasKey='combat-v14-alias'
 async function loadOfficialProfile(credentials){
-  const response=await fetch('/api/account-profile',{
+  const response=await fetch('https://combatonline2.com/content/_PHP/Login.php',{
     method:'POST',
-    headers:{Accept:'application/json','Content-Type':'application/x-www-form-urlencoded'},
+    headers:{Accept:'text/plain','Content-Type':'application/x-www-form-urlencoded'},
     body:new URLSearchParams(credentials).toString(),
     cache:'no-store'
   })
   if(!response.ok)throw Error('HTTP '+response.status)
-  const profile=await response.json()
-  if(typeof profile.username!=='string'||
-     profile.username.toLowerCase()!==credentials.name.toLowerCase()||
-     !Number.isSafeInteger(profile.userId)||
-     typeof profile.role!=='string'||
-     typeof profile.avatarUrl!=='string'||
-     (profile.avatarUrl!==''&&!/^\/api\/avatar\/[A-Za-z0-9_-]{1,64}\.jpg$/.test(profile.avatarUrl))){
+  const fields=(await response.text()).trim().split('|')
+  if(fields[0]!=='Login Done'||fields.length<8)throw Error('Perfil oficial no válido')
+  const [userIdText,role,username,avatarId,killsText,deathsText,xpText,country,region]=fields.slice(1)
+  const userId=Number(userIdText)
+  if(!Number.isSafeInteger(userId)||!role||
+     typeof username!=='string'||
+     username.toLowerCase()!==credentials.name.toLowerCase()||
+     (avatarId!==''&&!/^[A-Za-z0-9_-]{1,64}$/.test(avatarId))){
     throw Error('Perfil público no válido')
   }
-  return profile
+  const numberOrZero=value=>/^\d+$/.test(value)?Number(value):0
+  return{
+    username,userId,role,
+    avatarUrl:avatarId?
+      `https://combatonline2.com/content/images/avatars/upload/${avatarId}.jpg`:'',
+    kills:numberOrZero(killsText),deaths:numberOrZero(deathsText),
+    xp:numberOrZero(xpText),country:country||'',region:region||''
+  }
 }
 window.addEventListener('keydown',event=>{
   if(event.key!=='F2'||event.repeat||activeSocket?.inGame)return
@@ -64,6 +72,7 @@ class UnitySocket{
     const packet=decode(data)
     if(+packet.a===4)this.inGame=packet.p.n!=='The Lobby'&&+packet.p.i!==0
     if(+packet.a===6)this.inGame=true
+    if(+packet.a===13){console.log('[probe] ext',packet.p.c,JSON.stringify(packet.p.p))}
     if(+packet.a===13&&packet.p.c==='GetSecureLoginInfo'){
       const {username}=packet.p.p
       const account=authenticatedUsername||this.account?.trim()||''
@@ -91,7 +100,7 @@ class UnitySocket{
       if(!officialProfile){
         statusNode.textContent='Cuenta validada; no se pudieron cargar los datos del perfil.'
       }else if(officialProfile.avatarUrl){
-        avatar=new URL(officialProfile.avatarUrl,location.origin).href
+        avatar=officialProfile.avatarUrl
       }
     }
     const profile=accepted?
@@ -163,7 +172,7 @@ XMLHttpRequest.prototype.open=function(method,url,...rest){
     this.addEventListener('loadend',()=>{this.loginFields=null},{once:true})
   }
   if(gameHost){
-    if(this.loginRequest)url='/api/game-login'
+    if(this.loginRequest)url='https://nadgames.com/PHP/Combat5/bl_Login_new.php'
     if(u.pathname.endsWith('/bl_GetServerList2.php'))url='/servers'
     if(u.pathname.endsWith('/bl_UpdateServerPlayers.php')){method='GET';url='/noop'}
     if(u.pathname==='/AssetBundles/CombatOnline/assets')url='/assets'
