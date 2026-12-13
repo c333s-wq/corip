@@ -56,6 +56,7 @@ window.addEventListener('keydown',event=>{
 class UnitySocket{
   readyState=0
   constructor(){
+    console.log('[probe] socket new guest='+guest)
     started=true
     activeSocket?.close()
     activeSocket=this
@@ -65,14 +66,26 @@ class UnitySocket{
     }
     else {this.client=host(data=>this.deliver(data));this.open()}
   }
-  open(){this.readyState=1}
-  deliver(data){if(this.readyState===1)this.onmessage?.({data:new Blob([data])})}
+  open(){
+    this.readyState=1
+    // A real WebSocket fires open after the constructor returns.
+    setTimeout(()=>{if(this.readyState===1)this.onopen?.({})},0)
+  }
+  deliver(data){
+    if(this.readyState!==1)return
+    try{
+      const buffer=data instanceof ArrayBuffer?data:data.buffer.slice(data.byteOffset,data.byteOffset+data.byteLength)
+      const packet=decode(buffer)
+      console.log('[probe] in',+packet.a,+packet.a===13?packet.p.c:JSON.stringify(packet.p).slice(0,160))
+    }catch(error){console.log('[probe] in decode',error.message)}
+    this.onmessage?.({data:new Blob([data])})
+  }
   send(data){
     if(this.readyState!==1)return
     const packet=decode(data)
     if(+packet.a===4)this.inGame=packet.p.n!=='The Lobby'&&+packet.p.i!==0
     if(+packet.a===6)this.inGame=true
-    if(+packet.a===13){console.log('[probe] ext',packet.p.c,JSON.stringify(packet.p.p))}
+    console.log('[probe] out',+packet.a,+packet.a===13?packet.p.c:JSON.stringify(packet.p).slice(0,160))
     if(+packet.a===13&&packet.p.c==='GetSecureLoginInfo'){
       const {username}=packet.p.p
       const account=authenticatedUsername||this.account?.trim()||''
@@ -93,6 +106,7 @@ class UnitySocket{
     }else this.client.receive(data)
   }
   async sendSecureLoginInfo(packet,account,accepted){
+    if(window.__noAuto)return
     let avatar=''
     let officialProfile=null
     if(accepted){
@@ -107,19 +121,27 @@ class UnitySocket{
       {result:'Login Done',Username:officialProfile?.username||account,Email:'',
         user_id:officialProfile?.userId||0,user_role:officialProfile?.role||'Player',
         user_unread_privmsg:0,user_avatar:avatar,c5Score:officialProfile?.xp||0,
-        c5Gold:0,c5Clan:'',c5Premium:0}:
+        c5Gold:0,c5Clan:'',isRegistred:true,c5Premium:0,
+        user_ban:'',user_ban_reason:'',user_ban_time:'0',user_ban_end:'0',
+        ban:'',ban_reason:'',ban_time:'0',ban_end:'0',banReason:'',banEnd:'0',
+        isBanned:false,user_banned:false,banned:false,reason:'',remaining:'0',user_remaining:'0'}:
       {result:'login error'}
     this.deliver(encode(13,{c:packet.p.c,r:packet.p.r,p:profile},1))
+    if(accepted)this.deliver(encode(13,{c:'Login Done',r:packet.p.r,p:profile},1))
   }
   close(){
+    console.log('[probe] socket close state='+this.readyState)
     if(this.readyState===3)return
     this.readyState=3
     this.client?.close()
     if(guest&&connected&&client.readyState==='open')client.send('reconnect')
-    this.onclose?.({code:1000,reason:''})
+    // A real WebSocket fires close after the current task.
+    setTimeout(()=>this.onclose?.({code:1000,reason:'',wasClean:true}),0)
   }
 }
+window.__profile=profile=>activeSocket?.deliver(encode(13,{c:'GetSecureLoginInfo',r:-1,p:profile},1))
 window.WebSocket=new Proxy(ws,{construct(target,args){
+  console.log('[probe] ws request '+args[0])
   if(new URL(args[0],location.href).pathname==='/websocket')return new UnitySocket()
   return new target(...args)
 }})
@@ -194,9 +216,9 @@ discovery.onmessage=({data})=>{
     if(!guest&&started)discovery.postMessage(key)
   }else discover(data)
 }
-if(!guest)discovery.postMessage('find')
+if(!guest&&!window.__noDiscover)discovery.postMessage('find')
 const directory=nostrDirectory(({roomId,value})=>{
-  if(value.title)discover(roomId)
+  if(!window.__noDiscover&&value.title)discover(roomId)
 },()=>{if(games.length)announce()})
 function announce(clear=false){
   if(!advertise)return

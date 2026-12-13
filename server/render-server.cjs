@@ -102,6 +102,26 @@ function createServer({publicDir = path.join(__dirname, '..', 'public'), fetchIm
     }
   }
 
+  async function officialProfileText(credentials) {
+    try {
+      const upstream = await fetchImpl(officialOrigin + officialLoginPath, {
+        method: 'POST',
+        headers: {
+          Accept: 'text/plain',
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: new URLSearchParams(credentials).toString(),
+        redirect: 'manual',
+        signal: AbortSignal.timeout(7000)
+      })
+      if (!upstream.ok) return ''
+      return (await readLimited(upstream.body, maxResponseBytes)).toString('utf8')
+    } catch (error) {
+      console.warn('Official profile lookup failed:', error.message)
+      return ''
+    }
+  }
+
   async function gameLogin(request, response) {
     if (request.method !== 'POST') {
       response.writeHead(405, {Allow: 'POST'}).end()
@@ -159,7 +179,18 @@ function createServer({publicDir = path.join(__dirname, '..', 'public'), fetchIm
           .end('Official login service unavailable')
         return
       }
-      const text = (await readLimited(upstream.body, maxResponseBytes)).toString('utf8')
+      let text = (await readLimited(upstream.body, maxResponseBytes)).toString('utf8')
+      // bl_Login_new.php now answers only "Login Done". The game expects the
+      // original pipe-separated account fields, so append them from the same
+      // account service that the original login used.
+      if (/^Login Done\s*$/.test(text)) {
+        const profileText = await officialProfileText(credentials)
+        if (parseLoginResponse(profileText, credentials.name)) {
+          const fields = profileText.trim().split('|')
+          while (fields.length < 20) fields.push('0')
+          text = fields.map((value, index) => index && value === '' ? '0' : value).join('|')
+        }
+      }
       response.writeHead(200, {
         'Cache-Control': 'no-store',
         'Content-Type': 'text/plain; charset=utf-8'

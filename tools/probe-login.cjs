@@ -52,8 +52,13 @@ async function main() {
   await page.keyboard.type(process.env.PROBE_PASSWORD || 'probe_password_zz')
   await page.screenshot({path: `${outDir}/filled.png`})
   await page.mouse.click(728, 376)
-  await page.waitForTimeout(15000)
+  await page.waitForTimeout(8000)
   await page.screenshot({path: `${outDir}/after.png`})
+
+  // Pick the Europe server row and let the session connect.
+  await page.mouse.click(581, 329)
+  await page.waitForTimeout(25000)
+  await page.screenshot({path: `${outDir}/connected.png`})
 
   console.log(logs.join('\n'))
   await browser.close()

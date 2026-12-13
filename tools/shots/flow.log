@@ -1,0 +1,322 @@
+log [probe] ws request wss://relay.primal.net
+log [probe] ws request wss://relay.snort.social
+log [probe] ws request wss://relay.nostr.net
+log [probe] ws request wss://relay.primal.net
+log [probe] ws request wss://relay.snort.social
+log [probe] ws request wss://relay.nostr.net
+log Loading player data from data.unity3d
+log Initialize engine version: 2018.3.1f1 (bb579dc42f1d)
+log Creating WebGL 2.0 context.
+log Renderer: WebKit WebGL
+log Vendor:   WebKit
+log Version:  OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))
+log GLES:     3
+log  EXT_clip_control GL_EXT_clip_control EXT_color_buffer_float GL_EXT_color_buffer_float EXT_color_buffer_half_float GL_EXT_color_buffer_half_float EXT_conservative_depth GL_EXT_conservative_depth EXT_depth_clamp GL_EXT_depth_clamp EXT_disjoint_timer_query_webgl2 GL_EXT_disjoint_timer_query_webgl2 EXT_float_blend GL_EXT_float_blend EXT_polygon_offset_clamp GL_EXT_polygon_offset_clamp EXT_texture_compression_bptc GL_EXT_texture_compression_bptc EXT_texture_compression_rgtc GL_EXT_texture_compression_rgtc EXT_texture_filter_anisotropic GL_EXT_texture_filter_anisotropic EXT_texture_mirror_clamp_to_edge GL_EXT_texture_mirror_clamp_to_edge NV_shader_noperspective_interpolation GL_NV_shader_noperspective_interpolation OES_draw_buffers_indexed GL_OES_draw_buffers_indexed OES_sample_variables GL_OES_sample_variables OES_shader_multisample_interpolation GL_OES_shader_multisample_interpolation OES_texture_float_linear GL_OES_texture_float_linear OVR_multiview2 GL_OVR_multiview2 WEBGL_clip_cull_distance GL_WEBGL_clip_cul
+log l_distance WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info GL_WEBGL_debug_renderer_info WEBGL_debug_shaders GL_WEBGL_debug_shaders WEBGL_lose_context GL_WEBGL_lose_context WEBGL_multi_draw GL_WEBGL_multi_draw WEBGL_polygon_mode GL_WEBGL_polygon_mode WEBGL_shader_pixel_local_storage GL_WEBGL_shader_pixel_local_storage WEBGL_stencil_texturing GL_WEBGL_stencil_texturing
+log OPENGL LOG: Creating OpenGL ES 3.0 graphics device ; Context level  <OpenGL ES 3.0> ; Context handle 1
+log WARNING: Shader Unsupported: 'Custom/mysky' - Pass 'FORWARD' has no vertex shader
+log WARNING: Shader Unsupported: 'Custom/mysky' - All passes removed
+log ERROR: Shader Shader is not supported on this GPU (none of subshaders/fallbacks are suitable)WARNING: Shader Unsupported: 'Custom/mysky' - Setting to default shader.
+log UnloadTime: 1.700000 ms
+log [Singleton] An instance of PokiUnitySDK is needed in the scene, so '(singleton) PokiUnitySDK (UnityEngine.GameObject)' was created with DontDestroyOnLoad.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+HTTP GET https://nadgames.com/PHP/getip.php
+log Second Time Connect: False
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+HTTP GET http://127.0.0.1:10000/servers
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+warning [.WebGL-0x108c01159200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+RESP 200 http://127.0.0.1:10000/servers "Europe Server|localhost|32|0|DE/"
+log es
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+warning [.WebGL-0x108c01159200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x108c01159200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+warning [.WebGL-0x108c01159200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+log [probe] ws request wss://ws_server3.nadgames.com:8443/websocket
+log [probe] socket new guest=false
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+log [probe] out 0 {"api":"1.7.5","cl":"Unity"}
+log [probe] in 0 {"ct":{"t":4,"v":1000000},"ms":{"t":4,"v":512000},"tk":"9e81e859a30f4998b8c38a73db7a287d"}
+log SFS2X API version: 1.7.5
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Connection mode is: WebSocketSecure (binary)
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log [probe] out 1 {"zn":"BasicExamples","un":"","pw":"","p":{"pass":""}}
+log [probe] in 1 {"rs":{"t":3,"v":0},"zn":"BasicExamples","un":"Guest#1","pi":{"t":3,"v":0},"rl":[[{"t":4,"v":0},"The Lobby","default",false,false,false,{"t":3,"v":0},{"t":3,"v"
+log UnloadTime: 2.100000 ms
+log [probe] out 4 {"n":"The Lobby"}
+log [probe] in 4 {"r":[{"t":4,"v":0},"The Lobby","default",false,false,false,{"t":3,"v":1},{"t":3,"v":150},[]],"ul":[[{"t":4,"v":1},"Guest#1",{"t":3,"v":0},{"t":3,"v":0},[]]]}
+log [probe] in 1001 {"r":{"t":4,"v":0},"uc":{"t":3,"v":1},"sc":{"t":3,"v":0}}
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+log 
+log Unloading 11 unused Assets to reduce memory usage. Loaded Objects now: 5725.
+log Total: 13.300000 ms (FindLiveObjects: 0.300000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 12.700000 ms  DeleteObjects: 0.200000 ms)
+log 
+log Frames: 0
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+HTTP POST https://nadgames.com/PHP/Combat5/bl_GetOptions.php
+log Get Options, URL: https://nadgames.com/PHP/Combat5/bl_GetOptions.php
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Joined lobby..
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log [probe] out 12 {"vl":[["Avatar",{"t":2,"v":4},"",false],["Country",{"t":2,"v":4},"es",false],["Score",{"t":2,"v":2},{"t":4,"v":0},false],["TeamName",{"t":2,"v":4},"Spectator",
+log [probe] in 12 {"u":{"t":4,"v":1},"vl":[["Avatar",{"t":2,"v":4},"",false],["Country",{"t":2,"v":4},"es",false],["Score",{"t":2,"v":2},{"t":4,"v":0},false],["TeamName",{"t":2,"
+log Options loaded
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Assetbundle URL: https://nadgames.com/AssetBundles/CombatOnline/assets
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Assetbundle Version: 1
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+log [probe] out 7 {"t":{"t":2,"v":0},"r":{"t":4,"v":0},"u":{"t":4,"v":1},"m":"NULL"}
+log [probe] in 7 {"t":{"t":2,"v":0},"r":{"t":4,"v":0},"u":{"t":4,"v":1},"m":"NULL"}
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+log [probe] out 7 {"t":{"t":2,"v":0},"r":{"t":4,"v":0},"u":{"t":4,"v":1},"m":"NULL"}
+log [probe] in 7 {"t":{"t":2,"v":0},"r":{"t":4,"v":0},"u":{"t":4,"v":1},"m":"NULL"}
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+log UnloadTime: 4.500000 ms
+log Second Time Connect: True
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+HTTP GET http://127.0.0.1:10000/servers
+log [ACTk] Anti-Cheat Toolkit Detectors: self-destroying, other instance already exists & only one instance allowed!
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log [ACTk] Anti-Cheat Toolkit Detectors: self-destroying, other instance already exists & only one instance allowed!
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Unloading 2 Unused Serialized files (Serialized files now loaded: 1)
+log 
+log Unloading 90 unused Assets to reduce memory usage. Loaded Objects now: 2333.
+log Total: 6.300000 ms (FindLiveObjects: 0.100000 ms CreateObjectMapping: 0.000000 ms MarkObjects: 6.100000 ms  DeleteObjects: 0.100000 ms)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+RESP 200 http://127.0.0.1:10000/servers "Europe Server|localhost|32|0|DE/"
+HTTP POST https://nadgames.com/PHP/Combat5/bl_Login_new.php
+log PROBE_MARK_CLICK
+log [probe] ws request wss://ws_server3.nadgames.com:8443/websocket
+log [probe] socket new guest=false
+log [probe] socket close state=1
+log [probe] out 0 {"api":"1.7.5","cl":"Unity"}
+log [probe] in 0 {"ct":{"t":4,"v":1000000},"ms":{"t":4,"v":512000},"tk":"6ce97dfa86734d3fa7a9c1d9b3c782ec"}
+log SFS2X API version: 1.7.5
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Connection mode is: WebSocketSecure (binary)
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log [probe] out 1 {"zn":"BasicExamples","un":"eqis","pw":"","p":{"pass":"Kaneki13"}}
+log [probe] in 1 {"rs":{"t":3,"v":0},"zn":"BasicExamples","un":"eqis","pi":{"t":3,"v":0},"rl":[[{"t":4,"v":0},"The Lobby","default",false,false,false,{"t":3,"v":0},{"t":3,"v":15
+log [probe] out 13 GetSecureLoginInfo
+log [probe] in 13 GetSecureLoginInfo
+log [probe] in 13 Login Done
+log UnloadTime: 1.300000 ms
+log Second Time Connect: True
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+HTTP GET http://127.0.0.1:10000/servers
+log [ACTk] Anti-Cheat Toolkit Detectors: self-destroying, other instance already exists & only one instance allowed!
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log [ACTk] Anti-Cheat Toolkit Detectors: self-destroying, other instance already exists & only one instance allowed!
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Unloading 2 Unused Serialized files (Serialized files now loaded: 1)
+log 
+log Unloading 1 unused Assets to reduce memory usage. Loaded Objects now: 2328.
+log Total: 11.500000 ms (FindLiveObjects: 0.100000 ms CreateObjectMapping: 0.100000 ms MarkObjects: 11.300000 ms  DeleteObjects: 0.000000 ms)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+log Parent of RectTransform is being set with parent property. Consider using the SetParent method instead, with the worldPositionStays argument set to false. This will retain local orientation and scale rather than world orientation and scale, which can prevent common UI scaling issues.
+log  
+log (Filename: ./Runtime/Export/Debug.bindings.h Line: 45)
+log 
+RESP 200 http://127.0.0.1:10000/servers "Europe Server|localhost|32|0|DE/"
+log PROBE_MARK_END
